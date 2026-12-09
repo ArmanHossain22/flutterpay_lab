@@ -29,4 +29,10 @@ class Transaction {
       note: clearNote ? null : (note ?? this.note),
     );
   }
+
+  @override
+  bool operator ==(Object other) =>
+      identical(other, Transaction) || other is Transaction && other.id == id && other.amountMinor == amountMinor && other.currency == currency && other.createdAt == createdAt && other.note == note;
+  @override
+  int get hashCode => Object.hash(id, amountMinor, currency, createdAt, note);
 }
