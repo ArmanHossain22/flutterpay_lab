@@ -16,10 +16,10 @@ class InMemoryTransactionRepository implements TransactionRepository {
   }
 
   @override
-  Future<Result<List<Transaction>>> getAll() {
+  Future<Result<List<Transaction>>> getAll() async{
     final list = _transactions.values.toList()
       ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
-    return Future.value(Success(list));
+    return Success(List.unmodifiable(list));
   }
 
   @override
